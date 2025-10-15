@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Marching Band Bahana Nada 2 Mandayu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <img src="https://files.catbox.moe/jyzpz8.webp" alt="Logo Eskul" class="logo">
+            <h1>Absensi Marching Band</h1>
+            <h2>Bahana Nada 2 Mandayu</h2>
+            <p id="current-date" class="date"></p>
+        </header>
+
+        <main>
+            <form id="attendance-form">
+                <table id="member-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Anggota</th>
+                            <th>Status Kehadiran</th>
+                        </tr>
+                    </thead>
+                    <tbody id="member-list">
+                        </tbody>
+                </table>
+                <button type="submit" class="btn-submit">Kirim Laporan Absensi</button>
+            </form>
+        </main>
+        
+        <footer>
+            <button id="admin-btn" class="btn-admin">Dasbor Admin</button>
+        </footer>
+    </div>
+
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-login-modal">&times;</span>
+            <h3>Login Admin</h3>
+            <form id="admin-login-form">
+                <input type="password" id="admin-password" placeholder="Masukkan Password" required>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-dashboard-modal" class="modal">
+        <div class="modal-content-large">
+            <span class="close-btn" id="close-dashboard-modal">&times;</span>
+            <h2>Dasbor Admin</h2>
+            
+            <div class="dashboard-section">
+                <h3>Manajemen Anggota</h3>
+                <form id="add-member-form">
+                    <input type="text" id="new-member-name" placeholder="Nama Anggota Baru" required>
+                    <button type="submit" class="btn-action">Tambah Anggota</button>
+                </form>
+                <table id="admin-member-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-member-list">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Riwayat Laporan Absensi</h3>
+                <div id="report-history">
+                    <p>Belum ada laporan yang disimpan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-report-modal">&times;</span>
+            <h3>Laporan Absensi Siap Dikirim</h3>
+            <textarea id="report-output" rows="10" readonly></textarea>
+            <div class="report-actions">
+                <button id="send-whatsapp-btn" class="btn-action">Kirim via WhatsApp</button>
+                <button id="save-report-btn" class="btn-action btn-secondary">Simpan Laporan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
